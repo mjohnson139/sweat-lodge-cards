@@ -1,111 +1,57 @@
-# DAEMON DATA FILE
+# Lakota Sweat Lodge Cards
 
-This file contains the public information for a Daemon personal API.
-Edit this file to customize your daemon.
+About the Deck
 
-Format: Section headers are marked with [SECTION_NAME]
-Content follows until the next section.
+The Lakota Sweat Lodge Cards are a sacred oracle deck created by Chief Archie Fire Lame Deer, with artwork by Helene Sarkis, published by Destiny Books in 1993.
 
----
+## The 50 Cards
 
-[ABOUT]
+The deck consists of 50 cards organized into three categories:
 
-My name is Daniel Miessler (MEE-slur) and I'm a Cybersecurity guy turned Cyber/AI guy based out of the San Francisco Bay Area.
+### Great Mysteries (Cards 0-16)
+The Sixteen Great Mysteries represent aspects of Wakan Tanka (the Great Spirit). These include:
+- WAKAN TANKA (Great Spirit) - The Source
+- WI (Sun) - Personal Power
+- SKAN (Motion) - Manifestation
+- MAKA (Mother Earth) - Birth
+- And 13 more sacred mysteries...
 
-My main projects right now are Frame—an AI application building platform, Human 3.0—A system for upgrading humans to prepare for what's coming, and Threshold—an application that filters the internet by what you're guaranteed to like.
+### Supernaturals (Cards 17-24)
+Eight supernatural beings that correspond to planetary energies:
+- ANOGETE (Two Faces) - Duality (Mercury)
+- IKTOMI (Spider) - Fear of the Unseen (Saturn)
+- KANKA (Sorceress) - Dreams (Venus)
+- And 5 more supernatural guides...
 
-I spend most of my time thinking about how AI will change work and society. I live in the Bay Area and write at danielmiessler.com. My goal is pretty simple: help people figure out what they're meant to do with their lives, especially as the world changes rapidly around us.
+### Elements of Sweat Lodge (Cards 25-49)
+Twenty-five cards representing ceremonial elements and directional energies:
+- The Four Directions: West (Black), North (Red), East (Yellow), South (White)
+- Sacred objects: The Pipe, Tree of Life, Sacred Herbs
+- Ceremonial elements: Fire Pit, Prayer Ties, Sacred Songs
 
-[CURRENT_LOCATION]
+## MCP Server
 
-Currently home in the Bay Area
+This project provides a Model Context Protocol (MCP) server for accessing the cards programmatically. Available tools:
 
-[MISSION]
+- **list_all_cards** - Browse all 50 cards with optional category filter
+- **get_card** - Get detailed information about a specific card
+- **draw_cards** - Draw random cards with no duplicates
+- **list_spreads** - List available spreads
+- **get_spread_info** - Get spread details and usage guide
+- **perform_reading** - Complete reading with interpretation
 
-Increase human Eudaimonia by helping people identify, articulate, and pursue their own purpose in life. Build systems—heavily leveraging the latest in AI—that help people upgrade to the best possible version of themselves (Human 3.0). Transfer (or store) my and B's minds into a format that we can upload into the next (digital) version of our lives.
+## The Four Directions Spread
 
-[TELOS]
+The primary spread provided is the Four Directions Spread, a sacred circle drawing wisdom from:
+- **West (Meditation)** - What needs quiet contemplation
+- **North (Renewal)** - Path for revitalization through wisdom
+- **East (Clarity)** - New vision and understanding dawning
+- **South (Growth)** - Fertile ground for new perspective
 
-TELOS is my personal framework for tracking purpose and direction in life. It's a structured way to document Problems I want to solve, Missions to address them, Goals to achieve, and Metrics to track progress. The name comes from the Greek word for purpose or end goal.
+## Cultural Respect
 
-Problems (P) - The most important issues I see in the world that need solving:
-- P1: People lack meaning in their lives, and this is about to get far worse because of AI and robotics taking away most traditional jobs
-- P2: People are stuck in a 1950's style hierarchical mindset that makes them think they're not one of the "special ones" with ideas and dreams
-- P3: People have poor models for how the world works, and the lack the tools to properly improve them
+These teachings come from the Lakota tradition. We approach them with deep respect and gratitude for Chief Archie Fire Lame Deer's gift of sharing this wisdom. This is not entertainment, but spiritual practice.
 
-Missions (M) - My approaches to addressing these problems:
-- M1: Increase human Eudaimonia by helping people identify, articulate, and pursue their own purpose in life
-- M2: Build systems—heavily leveraging the latest in AI—that help people upgrade to the best possible version of themselves (Human 3.0)
-- M3: Transfer (or store) my and B's minds into a format that we can upload into the next (digital) version of our lives
+## Mitakuye Oyasin
 
-[FAVORITE_BOOKS]
-
-- "1929" (currently reading)
-- "Mathematica", by David Bessis
-- "Meditations" by Marcus Aurelius
-- "The Obstacle Is the Way" by Ryan Holiday
-- "Sapiens" by Yuval Noah Harari
-- "The Singularity Is Near" by Ray Kurzweil
-- "Zero to One" by Peter Thiel
-- "The Art of War" by Sun Tzu
-- "Antifragile" by Nassim Nicholas Taleb
-- "The Black Swan" by Nassim Nicholas Taleb
-- "Thinking, Fast and Slow" by Daniel Kahneman
-- "The Lean Startup" by Eric Ries
-
-[FAVORITE_MOVIES]
-
-- The Matrix
-- Pulp Fiction
-- Ex Machina
-- Blade Runner 2049
-- Her
-- Arrival
-- Interstellar
-- Gattaca
-
-[FAVORITE_PODCASTS]
-
-- The Joe Rogan Experience
-- Lex Fridman Podcast
-- Huberman Lab
-- Making Sense with Sam Harris
-- The Tim Ferriss Show
-
-[DAILY_ROUTINE]
-
-- 8AM Wakeup
-- Outside 🚶🏼‍➡️Walk in the ☀️Sunlight for 5-10 minutes
-- Avoid inputs that could be interesting / distracting
-- 💊 Vitamins / Supplements / Nootropics
-- 🥛 Small Protein shake
-- ☕ Caffeine
-- 📅 Start agenda
-- Chipotle Bowl (Brown Rice / Black Beans) around lunch sometimes
-- Protein Shake for lunch sometimes
-- Try to walk around 5-30 minutes near dusk (not strict on this)
-- Sleep with Eye Mask and Earplugs, around 2300-1AM
-
-[PREFERENCES]
-
-- Writing tools: Neovim with Tokyo Night Storm theme
-- Programming languages: Go, Python, TypeScript
-- Operating system: macOS with extensive CLI customization
-- Coffee: Black, no sugar
-- Music: Electronic, ambient, classical
-- Exercise: Running, hiking, martial arts
-- Learning style: Reading, building, teaching
-- Communication: Direct, honest, philosophical
-- Work style: Deep focus blocks, automation-heavy
-- Values: Curiosity, growth, helping others, building useful things
-
-[PREDICTIONS]
-
-- Recession-like shock caused by AI job loss by 2027 (Chances About Even)
-- We'll have AGI between 2025 and 2028 (Almost Certain)
-- Open-source models will largely catch up to closed-source models (Probable)
-- Apple is about to go from the worst AI implementation to the best (Probable)
-- Everyone, including people, will have an API (Almost Certain)
-- Personal daemons will broadcast preferences (Almost Certain)
-- Venues personalize based on customer preferences (Almost Certain)
-- People will lack meaning and look for it in games (Almost Certain)
+"All My Relations" - This Lakota phrase reminds us of our interconnection with all beings.

@@ -1,33 +1,7 @@
 import { motion } from 'framer-motion';
-import { Terminal, Zap, Globe, MapPin } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Terminal, Zap, Globe, Sparkles } from 'lucide-react';
 
 export function Hero() {
-  const [location, setLocation] = useState('Loading...');
-
-  useEffect(() => {
-    async function fetchLocation() {
-      try {
-        const response = await fetch('https://mcp.daemon.danielmiessler.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            jsonrpc: '2.0',
-            method: 'tools/call',
-            params: { name: 'get_current_location', arguments: {} },
-            id: 1
-          })
-        });
-        const data = await response.json();
-        if (data.result?.content?.[0]?.text) {
-          setLocation(data.result.content[0].text);
-        }
-      } catch {
-        setLocation('Bay Area');
-      }
-    }
-    fetchLocation();
-  }, []);
   return (
     <section className="relative pt-28 pb-6 px-6">
       <div className="max-w-4xl mx-auto text-center">
@@ -39,11 +13,11 @@ export function Hero() {
           className="flex items-center justify-center gap-4 mb-3"
         >
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight">
-            <span className="text-gradient">DAEMON</span>
+            <span className="text-gradient">SWEAT LODGE CARDS</span>
           </h1>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand/10 border border-brand/20">
             <span className="w-2 h-2 rounded-full bg-success animate-pulse-slow" />
-            <span className="font-mono text-xs text-brand">LIVE</span>
+            <span className="font-mono text-xs text-brand">MCP</span>
           </div>
         </motion.div>
 
@@ -54,10 +28,7 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="font-heading text-lg text-text-secondary mb-3"
         >
-          Personal MCP API for{' '}
-          <a href="https://danielmiessler.com" className="text-brand hover:underline">
-            Daniel Miessler
-          </a>
+          Lakota Sweat Lodge Cards Oracle System
         </motion.p>
 
         <motion.p
@@ -66,10 +37,10 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="font-body text-lg text-text-secondary max-w-2xl mx-auto mb-5"
         >
-          My vision of the future where technology's primary role is to enable human connection. Daemons are live views into what a person is doing and what they care about for the purpose of connecting with others with similar interests.
+          Access all 50 sacred cards, perform readings, and explore the teachings of Chief Archie Fire Lame Deer through the Model Context Protocol. Experience both short and in-depth spiritual guidance.
         </motion.p>
 
-        {/* Location */}
+        {/* Cards Info */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -77,8 +48,8 @@ export function Hero() {
           className="flex justify-center mb-3"
         >
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand/10 border border-brand/30">
-            <MapPin className="w-3.5 h-3.5 text-brand" />
-            <span className="font-mono text-xs text-brand">{location}</span>
+            <Sparkles className="w-3.5 h-3.5 text-brand" />
+            <span className="font-mono text-xs text-brand">50 Cards • 4+ Spreads • Sacred Readings</span>
           </div>
         </motion.div>
 
@@ -91,15 +62,15 @@ export function Hero() {
         >
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-bg-secondary border border-border-subtle">
             <Terminal className="w-3.5 h-3.5 text-text-tertiary" />
-            <span className="font-mono text-xs text-text-secondary">MCP</span>
+            <span className="font-mono text-xs text-text-secondary">MCP Server</span>
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-bg-secondary border border-border-subtle">
             <Zap className="w-3.5 h-3.5 text-success" />
-            <span className="font-mono text-xs text-text-secondary">Real-time</span>
+            <span className="font-mono text-xs text-text-secondary">AI-Ready</span>
           </div>
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-bg-secondary border border-border-subtle">
             <Globe className="w-3.5 h-3.5 text-accent" />
-            <span className="font-mono text-xs text-text-secondary">Public</span>
+            <span className="font-mono text-xs text-text-secondary">Open Source</span>
           </div>
           <a
             href="/api/"
