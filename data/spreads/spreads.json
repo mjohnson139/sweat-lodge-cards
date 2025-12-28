@@ -1,0 +1,32 @@
+{
+  "spreads": [
+    {
+      "id": "four_directions",
+      "name": "Four Directions Spread",
+      "description": "Sacred circle providing balanced perspective on your question, drawing wisdom from the four cardinal directions.",
+      "card_count": 4,
+      "positions": [
+        {
+          "index": 0,
+          "name": "West - Meditation",
+          "theme": "What needs quiet contemplation"
+        },
+        {
+          "index": 1,
+          "name": "North - Renewal",
+          "theme": "Path for revitalization through wisdom"
+        },
+        {
+          "index": 2,
+          "name": "East - Clarity",
+          "theme": "New vision and understanding dawning"
+        },
+        {
+          "index": 3,
+          "name": "South - Growth",
+          "theme": "Fertile ground for new perspective"
+        }
+      ]
+    }
+  ]
+}

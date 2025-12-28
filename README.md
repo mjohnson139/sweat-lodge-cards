@@ -1,165 +1,153 @@
 <p align="center">
-  <img src="public/favicon.png" alt="Daemon" width="120">
+  <img src="public/favicon.png" alt="Sweat Lodge Cards" width="120">
 </p>
 
-<h1 align="center">Daemon</h1>
+<h1 align="center">Lakota Sweat Lodge Cards</h1>
 
 <p align="center">
-  <strong>A personal API for human connection</strong>
-</p>
-
-<p align="center">
-  <a href="https://daemon.danielmiessler.com">Live Site</a> ·
-  <a href="https://danielmiessler.com/blog/real-internet-of-things">The Real Internet of Things</a> ·
-  <a href="https://danielmiessler.com/blog/human-3-creator-revolution">Human 3.0</a>
+  <b>MCP Server for Sacred Oracle Card Readings</b>
+  <br />
+  <i>Access 50 cards, perform readings, and explore Lakota teachings through the Model Context Protocol</i>
 </p>
 
 <p align="center">
-  <img src="public/screenshot.png" alt="Daemon Dashboard" width="800">
+  <img src="https://img.shields.io/badge/MCP-Server-blue" alt="MCP Server">
+  <img src="https://img.shields.io/badge/Cards-50-green" alt="50 Cards">
+  <img src="https://img.shields.io/badge/Bun-Runtime-orange" alt="Bun">
 </p>
 
 ---
 
-## The Vision: Connecting Humans, Not Just Devices
+## What is This?
 
-The future isn't about connecting refrigerators to the internet. It's about **connecting people to each other** through AI-powered personal assistants that know us, represent us, and handle the complexity of modern life on our behalf.
+This is an MCP (Model Context Protocol) server that provides programmatic access to the Lakota Sweat Lodge Cards, a sacred oracle deck created by **Chief Archie Fire Lame Deer**.
 
-This is part of the [Human 3.0](https://danielmiessler.com/blog/human-3-creator-revolution) philosophy: technology should serve human flourishing, not replace human connection. Your daemon is your digital representative—it knows your preferences, your availability, your interests—and it can interact with other people's daemons to find common ground, schedule meetings, or discover shared interests.
-
-Read more about this vision:
-- [The Real Internet of Things](https://danielmiessler.com/blog/real-internet-of-things) - The full book on Digital Assistants and the future of human-AI interaction
-- [AI's Predictable Path](https://danielmiessler.com/blog/ai-predictable-path-7-components-2024) - The 7 components that define where AI is heading
-- [Personal AIs Will Mediate Everything](https://danielmiessler.com/blog/personal-ais-will-mediate-everything) - Why personal AI assistants will become our primary interface to the world
-
-## What is a Daemon?
-
-A daemon is a **public API that represents you**. It exposes the information you want to share with the world in a structured, queryable format that both humans and AI systems can access.
-
-Think of it as your digital business card, but infinitely more powerful:
-- **For humans**: A beautiful website showing who you are and what you're about
-- **For AI systems**: An MCP (Model Context Protocol) server that can be queried programmatically
-- **For connection**: A standardized way for your AI assistant to talk to someone else's AI assistant
-
-## This is the Actual Code
-
-This repository contains the exact code running at [daemon.danielmiessler.com](https://daemon.danielmiessler.com). It's not a demo or a template—it's the real thing. Fork it, customize it, and deploy your own daemon.
+The deck contains 50 cards organized into three categories:
+- **Great Mysteries (0-16)**: Aspects of Wakan Tanka (the Great Spirit)
+- **Supernaturals (17-24)**: Beings corresponding to planetary energies
+- **Elements of Sweat Lodge (25-49)**: Ceremonial elements and directional energies
 
 ## Features
 
-- **Static Website**: Beautiful, fast Astro-based site showcasing your daemon info
-- **MCP Server**: Query your daemon programmatically via the Model Context Protocol
-- **Cloudflare Pages**: Deploy globally with zero configuration
-- **Forkable**: Designed to be forked and customized for your own daemon
+- 🎴 **All 50 Cards** - Complete card database with Lakota names, meanings, and attributes
+- 🔮 **Perform Readings** - Short or in-depth interpretations
+- 🧭 **Four Directions Spread** - Sacred circle drawing wisdom from the cardinal directions
+- 🎲 **Random Drawing** - Draw cards with no duplicates
+- 📚 **Detailed Content** - Spirit voice, tradition, and meditation for select cards
 
 ## Quick Start
 
 ```bash
-# Clone the repo
-git clone https://github.com/danielmiessler/Daemon.git
-cd Daemon
+# Clone the repository
+git clone https://github.com/your-username/sweat-lodge-cards.git
+cd sweat-lodge-cards
 
 # Install dependencies
 bun install
 
-# Run locally
-bun run dev
+# Run the MCP server
+bun run mcp
 
-# Build for production
-bun run build
-
-# Deploy to Cloudflare Pages
-npx wrangler pages deploy dist --project-name=your-daemon-name
+# Run tests
+bun test
 ```
 
-## Customization
+## MCP Tools
 
-1. **Edit your daemon info**: Update `public/daemon.md` with your own information
-2. **Customize the design**: Modify the Astro components in `src/`
-3. **Update branding**: Replace images in `public/` with your own
-4. **Deploy**: Push to your own Cloudflare Pages project
+| Tool | Description |
+|------|-------------|
+| `list_all_cards` | List all 50 cards with optional category filter |
+| `get_card` | Get basic or detailed card information |
+| `draw_cards` | Draw random cards with no duplicates |
+| `list_spreads` | List available spreads |
+| `get_spread_info` | Get spread details and guide |
+| `perform_reading` | Complete reading with interpretation |
 
-## Architecture
+## MCP Integration
 
-### The Data File
+Add to your MCP client configuration:
 
-The `public/daemon.md` file is the **source of truth** for your daemon's information. It uses a simple section-based format:
-
-```markdown
-[ABOUT]
-Your bio goes here...
-
-[MISSION]
-Your mission statement...
-
-[FAVORITE_BOOKS]
-- Book 1
-- Book 2
+```json
+{
+  "mcpServers": {
+    "sweat-lodge-cards": {
+      "command": "bun",
+      "args": ["run", "/path/to/sweat-lodge-cards/src/mcp/server.ts"]
+    }
+  }
+}
 ```
 
-Available sections: `ABOUT`, `CURRENT_LOCATION`, `MISSION`, `TELOS`, `FAVORITE_BOOKS`, `FAVORITE_MOVIES`, `FAVORITE_PODCASTS`, `DAILY_ROUTINE`, `PREFERENCES`, `PREDICTIONS`
+## Data Structure
 
-### How the Live Site Works
+```
+data/
+├── cards/
+│   ├── cards.json              # All 50 cards
+│   └── detailed/               # Detailed card content
+│       ├── 11_WANI.md
+│       ├── 13_NIYAN.md
+│       ├── 21_WAZI.md
+│       └── 28_GI.md
+└── spreads/
+    ├── spreads.json            # Spread definitions
+    └── four_directions_spread_guide.md
+```
 
-The live site at [daemon.danielmiessler.com](https://daemon.danielmiessler.com) uses a two-component architecture:
+## The Four Directions Spread
 
-1. **This repo** → The Astro website (what you're looking at)
-2. **MCP Server** → A separate Cloudflare Worker that serves the daemon data via API
+A sacred circle providing balanced perspective:
 
-The website's dashboard fetches data from the MCP server at `mcp.daemon.danielmiessler.com`. This enables real-time API access for AI systems while the static site provides the human-readable interface.
+| Position | Direction | Theme |
+|----------|-----------|-------|
+| 1 | West (Black) | Meditation - What needs quiet contemplation |
+| 2 | North (Red) | Renewal - Path for revitalization through wisdom |
+| 3 | East (Yellow) | Clarity - New vision and understanding dawning |
+| 4 | South (White) | Growth - Fertile ground for new perspective |
 
-### For Forkers: MCP Server Setup (Advanced)
+## Reading Types
 
-If you want the full experience with a queryable MCP endpoint:
+### Short Reading
+Uses card meanings only for quick guidance:
+- Card name and meaning
+- Position interpretation
+- Brief synthesis
 
-1. The MCP server is a separate Cloudflare Worker that:
-   - Parses your `daemon.md` file
-   - Stores the data in Cloudflare KV
-   - Serves it via JSON-RPC (MCP protocol)
+### In-Depth Reading
+Includes full card details for comprehensive guidance:
+- Spirit Voice (card's message)
+- Tradition (Lakota teaching)
+- The Card (interpretation guidance)
+- Meditation (affirmation)
+- Circle of Guidance synthesis
 
-2. You'll need to:
-   - Create a Cloudflare Worker for your MCP endpoint
-   - Set up a KV namespace for data storage
-   - Update the dashboard component to point to your MCP URL
+## Testing
 
-3. The MCP server code and setup instructions will be documented separately.
+```bash
+# Run all tests
+bun test
 
-**Note**: The static site works without the MCP component—you just won't have the live API functionality until you set up your own MCP server.
+# Run with watch mode
+bun test --watch
 
-## Why Should You Have a Daemon?
+# Run with coverage
+bun test --coverage
+```
 
-1. **Own your digital identity**: Your daemon is yours, hosted where you choose
-2. **Enable AI-to-AI communication**: As AI assistants become more prevalent, they'll need standardized ways to learn about people
-3. **Future-proof your online presence**: Static sites with structured data are the most resilient format
-4. **Join the network**: Every daemon makes the network more valuable for everyone
+## Cultural Respect
 
-## The Bigger Picture
+These teachings come from the Lakota tradition. This project approaches them with deep respect and gratitude for Chief Archie Fire Lame Deer's gift of sharing this wisdom.
 
-We're building toward a future where:
-- Your AI assistant can find the right person to help with a problem by querying their daemon
-- Scheduling a meeting means your daemon talking to their daemon
-- Professional networking happens through AI matching compatible daemons
-- Serendipitous human connections are facilitated by daemon-to-daemon discovery
+**This is not entertainment, but spiritual practice.**
 
-This isn't about replacing human interaction—it's about **enabling more of it** by removing the friction and overhead that currently prevents connection.
+## Credits
 
-## Tech Stack
-
-- [Astro](https://astro.build) - Static site generation
-- [Bun](https://bun.sh) - JavaScript runtime
-- [Cloudflare Pages](https://pages.cloudflare.com) - Hosting and deployment
-- [MCP](https://modelcontextprotocol.io) - Model Context Protocol for AI integration
-
-## Related Projects
-
-- [Fabric](https://github.com/danielmiessler/fabric) - AI prompts for solving everyday problems
-- [Human 3.0](https://human3.danielmiessler.com) - The framework for thriving in an AI world
-
-## License
-
-MIT - Fork it, customize it, make it yours.
+- **Deck Creator**: Chief Archie Fire Lame Deer
+- **Artwork**: Helene Sarkis
+- **Published**: 1993 by Destiny Books
 
 ---
 
 <p align="center">
-  <em>Part of the <a href="https://danielmiessler.com/projects">Unsupervised Learning</a> project ecosystem</em>
+  <b>Mitakuye Oyasin</b> - All My Relations 🙏
 </p>

@@ -89,9 +89,9 @@
   font-display: swap;
 }
 
-/* Tailwind v4 Theme - Tokyo Night Storm / Daemon Colors */
+/* Tailwind v4 Theme - Tokyo Night Storm / Sweat Lodge Cards Colors */
 @theme {
-  /* Brand Colors - Cyan/Teal for Daemon */
+  /* Brand Colors - Cyan/Teal */
   --color-brand: #7dcfff;
   --color-brand-light: #89ddff;
   --color-brand-dark: #0db9d7;

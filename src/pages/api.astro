@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import { CodeBlock } from '../components/CodeBlock';
 
-// Code examples as raw strings to avoid Astro parsing issues
-const listToolsExample = `curl -X POST https://mcp.daemon.danielmiessler.com \\
+// Code examples for Sweat Lodge Cards MCP API
+const listToolsExample = `curl -X POST YOUR_MCP_ENDPOINT \\
   -H "Content-Type: application/json" \\
   -d '{
     "jsonrpc": "2.0",
@@ -11,26 +11,61 @@ const listToolsExample = `curl -X POST https://mcp.daemon.danielmiessler.com \\
     "id": 1
   }'`;
 
-const callToolExample = `curl -X POST https://mcp.daemon.danielmiessler.com \\
+const listCardsExample = `curl -X POST YOUR_MCP_ENDPOINT \\
   -H "Content-Type: application/json" \\
   -d '{
     "jsonrpc": "2.0",
     "method": "tools/call",
     "params": {
-      "name": "get_telos",
-      "arguments": {}
+      "name": "list_all_cards",
+      "arguments": { "category": "great_mysteries" }
     },
     "id": 2
   }'`;
 
-const jsExample = `async function getDaemonData(tool) {
-  const response = await fetch('https://mcp.daemon.danielmiessler.com', {
+const drawCardsExample = `curl -X POST YOUR_MCP_ENDPOINT \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "draw_cards",
+      "arguments": { "count": 4 }
+    },
+    "id": 3
+  }'`;
+
+const performReadingExample = `curl -X POST YOUR_MCP_ENDPOINT \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "perform_reading",
+      "arguments": {
+        "spread_id": "four_directions",
+        "question": "What guidance do I need today?",
+        "reading_type": "in-depth"
+      }
+    },
+    "id": 4
+  }'`;
+
+const jsExample = `async function performReading(question) {
+  const response = await fetch('YOUR_MCP_ENDPOINT', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       jsonrpc: '2.0',
       method: 'tools/call',
-      params: { name: tool, arguments: {} },
+      params: {
+        name: 'perform_reading',
+        arguments: {
+          spread_id: 'four_directions',
+          question: question,
+          reading_type: 'in-depth'
+        }
+      },
       id: 1
     })
   });
@@ -40,7 +75,7 @@ const jsExample = `async function getDaemonData(tool) {
 }
 
 // Usage
-const telos = await getDaemonData('get_telos');`;
+const reading = await performReading('What wisdom do I need?');`;
 
 const responseExample = `{
   "jsonrpc": "2.0",
@@ -48,75 +83,67 @@ const responseExample = `{
     "content": [
       {
         "type": "text",
-        "text": "Response content here..."
+        "text": "# Four Directions Reading\\n\\n## West - Meditation\\n**WANI** - The Four Directions..."
       }
     ]
   },
-  "id": 2
+  "id": 4
 }`;
 
 const mcpConfig = `{
   "mcpServers": {
-    "daemon": {
-      "url": "https://mcp.daemon.danielmiessler.com"
+    "sweat-lodge-cards": {
+      "command": "bun",
+      "args": ["run", "/path/to/sweat-lodge-cards/src/mcp/server.ts"]
     }
   }
 }`;
 ---
 
-<Layout title="API | JSON-RPC Documentation for Daemon MCP Server" description="Complete documentation for the Daemon MCP API">
+<Layout title="API | Lakota Sweat Lodge Cards MCP Server Documentation" description="Complete API documentation for the Sweat Lodge Cards MCP Server">
   <main class="relative z-10 pt-20 pb-20 px-6">
     <div class="max-w-5xl mx-auto">
-      <!-- Header + Base URL compact -->
+      <!-- Header -->
       <div class="mb-6">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-2">
           <h1 class="font-display text-3xl sm:text-4xl text-gradient">API Documentation</h1>
           <div class="flex items-center gap-3 px-4 py-2 rounded-lg bg-bg-secondary border border-border-default">
-            <span class="font-mono text-xs text-text-tertiary">BASE URL</span>
-            <code class="font-mono text-sm text-brand">mcp.daemon.danielmiessler.com</code>
+            <span class="font-mono text-xs text-text-tertiary">PROTOCOL</span>
+            <code class="font-mono text-sm text-brand">MCP via stdio</code>
           </div>
         </div>
         <p class="font-body text-text-secondary">
-          <span class="text-brand">JSON-RPC 2.0</span> over HTTPS · Model Context Protocol · Publicly accessible
+          <span class="text-brand">JSON-RPC 2.0</span> · Model Context Protocol · 50 Cards · Sacred Readings
         </p>
       </div>
 
-      <!-- Available Endpoints - Multi-column -->
+      <!-- Available Tools -->
       <section class="mb-8">
-        <h2 class="font-heading text-lg text-text-primary mb-3">Available Endpoints</h2>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+        <h2 class="font-heading text-lg text-text-primary mb-3">Available Tools</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
           <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_about</code>
+            <code class="font-mono text-xs text-brand">list_all_cards</code>
+            <p class="text-xs text-text-tertiary mt-1">Browse all 50 cards</p>
           </div>
           <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_narrative</code>
+            <code class="font-mono text-xs text-brand">get_card</code>
+            <p class="text-xs text-text-tertiary mt-1">Get card details (basic/detailed)</p>
           </div>
           <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_mission</code>
+            <code class="font-mono text-xs text-brand">draw_cards</code>
+            <p class="text-xs text-text-tertiary mt-1">Draw random cards (no duplicates)</p>
           </div>
           <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_projects</code>
+            <code class="font-mono text-xs text-brand">list_spreads</code>
+            <p class="text-xs text-text-tertiary mt-1">List available spreads</p>
           </div>
           <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_telos</code>
+            <code class="font-mono text-xs text-brand">get_spread_info</code>
+            <p class="text-xs text-text-tertiary mt-1">Get spread details and guide</p>
           </div>
           <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_favorite_books</code>
-          </div>
-          <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_favorite_movies</code>
-          </div>
-          <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_current_location</code>
-          </div>
-          <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_preferences</code>
-          </div>
-          <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_all</code>
-          </div>
-          <div class="px-3 py-2 rounded-lg bg-bg-secondary/50 border border-border-subtle">
-            <code class="font-mono text-xs text-brand">get_section</code>
+            <code class="font-mono text-xs text-brand">perform_reading</code>
+            <p class="text-xs text-text-tertiary mt-1">Complete reading with interpretation</p>
           </div>
         </div>
       </section>
@@ -131,10 +158,22 @@ const mcpConfig = `{
           <CodeBlock code={listToolsExample} language="bash" client:load />
         </div>
 
-        <!-- Call Tool -->
+        <!-- List Cards -->
         <div class="mb-6">
-          <h3 class="font-heading text-lg text-text-primary mb-3">Call a Tool</h3>
-          <CodeBlock code={callToolExample} language="bash" client:load />
+          <h3 class="font-heading text-lg text-text-primary mb-3">List Cards by Category</h3>
+          <CodeBlock code={listCardsExample} language="bash" client:load />
+        </div>
+
+        <!-- Draw Cards -->
+        <div class="mb-6">
+          <h3 class="font-heading text-lg text-text-primary mb-3">Draw Random Cards</h3>
+          <CodeBlock code={drawCardsExample} language="bash" client:load />
+        </div>
+
+        <!-- Perform Reading -->
+        <div class="mb-6">
+          <h3 class="font-heading text-lg text-text-primary mb-3">Perform a Reading</h3>
+          <CodeBlock code={performReadingExample} language="bash" client:load />
         </div>
 
         <!-- JavaScript -->
@@ -157,7 +196,7 @@ const mcpConfig = `{
       <section class="mb-12">
         <h2 class="font-heading text-2xl text-text-primary mb-4">MCP Integration</h2>
         <p class="font-body text-text-secondary mb-4">
-          To use Daemon with MCP-compatible tools like Claude Code:
+          To use Sweat Lodge Cards with MCP-compatible tools like Claude:
         </p>
         <CodeBlock code={mcpConfig} language="json" client:load />
       </section>
@@ -165,7 +204,9 @@ const mcpConfig = `{
       <!-- Footer -->
       <section class="border-t border-border-subtle pt-8">
         <p class="font-body text-sm text-text-tertiary italic">
-          The Daemon API is part of the broader vision of everything having an API, as described in "The Real Internet of Things" (2016).
+          This deck was created by Chief Archie Fire Lame Deer. We maintain deep respect for Lakota traditions.
+          <br />
+          <span class="text-brand">Mitakuye Oyasin</span> — All My Relations 🙏
         </p>
       </section>
     </div>

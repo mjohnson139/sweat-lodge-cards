@@ -1,0 +1,441 @@
+{
+  "deck_info": {
+    "name": "Lakota Sweat Lodge Cards",
+    "total_cards": 50,
+    "creator": "Chief Archie Fire Lame Deer",
+    "designer": "Helene Sarkis",
+    "published": "1993",
+    "publisher": "Destiny Books"
+  },
+  "card_categories": {
+    "great_mysteries": {
+      "range": "0-16",
+      "count": 17,
+      "description": "The Sixteen Great Mysteries - aspects of Wakan Tanka (the Great Spirit)"
+    },
+    "supernaturals": {
+      "range": "17-24",
+      "count": 8,
+      "description": "The Eight Supernaturals - correspond to planetary energies"
+    },
+    "elements_of_sweat_lodge": {
+      "range": "25-49",
+      "count": 25,
+      "description": "Elements of the Sweat Lodge - ceremonial elements and directional energies"
+    }
+  },
+  "cards": [
+    {
+      "number": 0,
+      "category": "great_mysteries",
+      "lakota_name": "WAKAN TANKA",
+      "english_title": "Great Spirit",
+      "meaning": "The Source",
+      "planet": null
+    },
+    {
+      "number": 1,
+      "category": "great_mysteries",
+      "lakota_name": "WI",
+      "english_title": "Sun",
+      "meaning": "Personal Power",
+      "planet": null
+    },
+    {
+      "number": 2,
+      "category": "great_mysteries",
+      "lakota_name": "SKAN",
+      "english_title": "Motion",
+      "meaning": "Manifestation",
+      "planet": null
+    },
+    {
+      "number": 3,
+      "category": "great_mysteries",
+      "lakota_name": "MAKA",
+      "english_title": "Mother Earth",
+      "meaning": "Birth",
+      "planet": null
+    },
+    {
+      "number": 4,
+      "category": "great_mysteries",
+      "lakota_name": "INYAN",
+      "english_title": "Stone",
+      "meaning": "Support",
+      "planet": null
+    },
+    {
+      "number": 5,
+      "category": "great_mysteries",
+      "lakota_name": "HANWI",
+      "english_title": "Moon",
+      "meaning": "Reflection",
+      "planet": null
+    },
+    {
+      "number": 6,
+      "category": "great_mysteries",
+      "lakota_name": "TATE",
+      "english_title": "Wind",
+      "meaning": "Change",
+      "planet": null
+    },
+    {
+      "number": 7,
+      "category": "great_mysteries",
+      "lakota_name": "UNK",
+      "english_title": "Satisfaction & Passion",
+      "meaning": "To Walk in Balance",
+      "planet": null
+    },
+    {
+      "number": 8,
+      "category": "great_mysteries",
+      "lakota_name": "WAKINYAN",
+      "english_title": "Thunderbeings",
+      "meaning": "Energy",
+      "planet": null
+    },
+    {
+      "number": 9,
+      "category": "great_mysteries",
+      "lakota_name": "TATANKA OYATE",
+      "english_title": "The Bison Nation/Man",
+      "meaning": "Attainment",
+      "planet": null
+    },
+    {
+      "number": 10,
+      "category": "great_mysteries",
+      "lakota_name": "TOB TOB",
+      "english_title": "Bear",
+      "meaning": "Wisdom",
+      "planet": null
+    },
+    {
+      "number": 11,
+      "category": "great_mysteries",
+      "lakota_name": "WANI",
+      "english_title": "The Four Directions",
+      "meaning": "Lessons",
+      "planet": null
+    },
+    {
+      "number": 12,
+      "category": "great_mysteries",
+      "lakota_name": "YUM",
+      "english_title": "The Whirlwind",
+      "meaning": "Love",
+      "planet": null
+    },
+    {
+      "number": 13,
+      "category": "great_mysteries",
+      "lakota_name": "NIYAN",
+      "english_title": "Spirit of Man",
+      "meaning": "Higher Self",
+      "planet": null
+    },
+    {
+      "number": 14,
+      "category": "great_mysteries",
+      "lakota_name": "NAGI",
+      "english_title": "Ghost",
+      "meaning": "Shadow Self",
+      "planet": null
+    },
+    {
+      "number": 15,
+      "category": "great_mysteries",
+      "lakota_name": "SICUN",
+      "english_title": "Intellect",
+      "meaning": "Discernment",
+      "planet": null
+    },
+    {
+      "number": 16,
+      "category": "great_mysteries",
+      "lakota_name": "YUMENI WHOUHA",
+      "english_title": "The Material",
+      "meaning": "Abundance",
+      "planet": null
+    },
+    {
+      "number": 17,
+      "category": "supernaturals",
+      "lakota_name": "ANOGETE",
+      "english_title": "Woman with Two Faces",
+      "meaning": "Duality",
+      "planet": "Mercury"
+    },
+    {
+      "number": 18,
+      "category": "supernaturals",
+      "lakota_name": "IKTOMI",
+      "english_title": "Spider",
+      "meaning": "Fear of the Unseen",
+      "planet": "Saturn"
+    },
+    {
+      "number": 19,
+      "category": "supernaturals",
+      "lakota_name": "KANKA",
+      "english_title": "Old Woman Sorceress",
+      "meaning": "Dreams",
+      "planet": "Venus"
+    },
+    {
+      "number": 20,
+      "category": "supernaturals",
+      "lakota_name": "KSA",
+      "english_title": "Goddess of Water",
+      "meaning": "Uncover",
+      "planet": "Neptune"
+    },
+    {
+      "number": 21,
+      "category": "supernaturals",
+      "lakota_name": "WAZI",
+      "english_title": "Old Man Sorcerer of the North",
+      "meaning": "Resolution",
+      "planet": "Mars"
+    },
+    {
+      "number": 22,
+      "category": "supernaturals",
+      "lakota_name": "TOB TOB",
+      "english_title": "Eight Directions of the Wind",
+      "meaning": "Self-protection",
+      "planet": "Pluto"
+    },
+    {
+      "number": 23,
+      "category": "supernaturals",
+      "lakota_name": "TATE",
+      "english_title": "Wind",
+      "meaning": "Self-expression",
+      "planet": "Uranus"
+    },
+    {
+      "number": 24,
+      "category": "supernaturals",
+      "lakota_name": "YUMENI",
+      "english_title": "Whirlwind & Storm",
+      "meaning": "Focus",
+      "planet": "Jupiter"
+    },
+    {
+      "number": 25,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "MAHPIA",
+      "english_title": "Cloud",
+      "meaning": "Compulsions/Addictions",
+      "planet": null
+    },
+    {
+      "number": 26,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "SAPA",
+      "english_title": "The West—Black",
+      "meaning": "Meditate",
+      "planet": null,
+      "direction": "West",
+      "color": "Black"
+    },
+    {
+      "number": 27,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "LUTA",
+      "english_title": "The North—Red",
+      "meaning": "Renewal",
+      "planet": null,
+      "direction": "North",
+      "color": "Red"
+    },
+    {
+      "number": 28,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "GI",
+      "english_title": "The East—Yellow",
+      "meaning": "Clarity",
+      "planet": null,
+      "direction": "East",
+      "color": "Yellow"
+    },
+    {
+      "number": 29,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "OKAGA SKA",
+      "english_title": "The South—White",
+      "meaning": "Growth",
+      "planet": null,
+      "direction": "South",
+      "color": "White"
+    },
+    {
+      "number": 30,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "INIPI",
+      "english_title": "Sweat Lodge",
+      "meaning": "Purification",
+      "planet": null
+    },
+    {
+      "number": 31,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "CHUNUPA WAKAN",
+      "english_title": "The Sacred Pipe",
+      "meaning": "Prayer",
+      "planet": null
+    },
+    {
+      "number": 32,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "CHA WAKAN",
+      "english_title": "Tree of Life",
+      "meaning": "Acceptance",
+      "planet": null
+    },
+    {
+      "number": 33,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "AHPO WI CHAPI",
+      "english_title": "Morning Star",
+      "meaning": "Hope",
+      "planet": null
+    },
+    {
+      "number": 34,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "TUNKASILA ONIWAN",
+      "english_title": "Grandfather's Breath",
+      "meaning": "Faith",
+      "planet": null
+    },
+    {
+      "number": 35,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "PEJUTA WAKAN",
+      "english_title": "Sacred Herbs",
+      "meaning": "Healing",
+      "planet": null
+    },
+    {
+      "number": 36,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "CHANLI WAPAKTA",
+      "english_title": "Prayer Ties",
+      "meaning": "Social Consciousness",
+      "planet": null
+    },
+    {
+      "number": 37,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "OLOWANPI",
+      "english_title": "Sacred Songs",
+      "meaning": "Harmony",
+      "planet": null
+    },
+    {
+      "number": 38,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "PITA HOCHOKAN",
+      "english_title": "The Fire Pit",
+      "meaning": "Motivation",
+      "planet": null
+    },
+    {
+      "number": 39,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "MITAKUYE OYASIN",
+      "english_title": "All My Relations",
+      "meaning": "Respect",
+      "planet": null
+    },
+    {
+      "number": 40,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "HOCHOKAN WAKAN",
+      "english_title": "Sacred Mound",
+      "meaning": "Reverence",
+      "planet": null
+    },
+    {
+      "number": 41,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "MINI",
+      "english_title": "Water",
+      "meaning": "Creativity",
+      "planet": null,
+      "element": "Water"
+    },
+    {
+      "number": 42,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "NIYAN",
+      "english_title": "Air",
+      "meaning": "Life Force",
+      "planet": null,
+      "element": "Air"
+    },
+    {
+      "number": 43,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "PITA",
+      "english_title": "Fire",
+      "meaning": "Eternal Life",
+      "planet": null,
+      "element": "Fire"
+    },
+    {
+      "number": 44,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "MAKA",
+      "english_title": "Earth",
+      "meaning": "Nurturing",
+      "planet": null,
+      "element": "Earth"
+    },
+    {
+      "number": 45,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "WAGLE SHUN",
+      "english_title": "The Swan",
+      "meaning": "Peace",
+      "planet": null
+    },
+    {
+      "number": 46,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "UNCI",
+      "english_title": "Grandmother",
+      "meaning": "Female Power",
+      "planet": null
+    },
+    {
+      "number": 47,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "EYESHINU TI",
+      "english_title": "Moontime",
+      "meaning": "Spiritual Power",
+      "planet": null
+    },
+    {
+      "number": 48,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "WAHINHAYA",
+      "english_title": "The Mole",
+      "meaning": "Regeneration",
+      "planet": null
+    },
+    {
+      "number": 49,
+      "category": "elements_of_sweat_lodge",
+      "lakota_name": "HANBLECHEYA",
+      "english_title": "Crying for a Dream",
+      "meaning": "Vision",
+      "planet": null
+    }
+  ]
+}

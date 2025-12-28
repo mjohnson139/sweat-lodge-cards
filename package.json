@@ -1,5 +1,5 @@
 {
-  "name": "daemon",
+  "name": "sweat-lodge-cards",
   "type": "module",
   "version": "2.0.0",
   "engines": {
@@ -8,11 +8,16 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "test:coverage": "bun test --coverage",
+    "mcp": "bun run src/mcp/server.ts"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
     "@cloudflare/kv-asset-handler": "^0.4.1",
+    "@modelcontextprotocol/sdk": "^1.0.4",
     "astro": "^5.16.2",
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.555.0",

@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Terminal, FileText, Target } from 'lucide-react';
+import { Sparkles, FileText, BookOpen } from 'lucide-react';
 
 export function Nav() {
   const { scrollY } = useScroll();
@@ -28,9 +28,9 @@ export function Nav() {
       <div className="relative max-w-6xl mx-auto flex items-center justify-between">
         {/* Logo / Brand */}
         <a href="/" className="flex items-center gap-3 group">
-          <Terminal className="w-6 h-6 text-brand" />
+          <Sparkles className="w-6 h-6 text-brand" />
           <span className="font-heading font-bold text-xl text-text-primary group-hover:text-brand transition-colors">
-            DAEMON
+            SWEAT LODGE CARDS
           </span>
         </a>
 
@@ -44,19 +44,11 @@ export function Nav() {
             <span className="hidden sm:inline">API Docs</span>
           </a>
           <a
-            href="/telos"
+            href="/about"
             className="flex items-center gap-2 text-text-secondary hover:text-brand transition-colors font-sans text-sm"
           >
-            <Target className="w-4 h-4" />
-            <span className="hidden sm:inline">TELOS</span>
-          </a>
-          <a
-            href="https://mcp.daemon.danielmiessler.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 rounded-lg font-heading font-medium text-sm bg-brand/20 hover:bg-brand/30 text-brand border border-brand/30 transition-all duration-300"
-          >
-            MCP Endpoint
+            <BookOpen className="w-4 h-4" />
+            <span className="hidden sm:inline">About</span>
           </a>
         </div>
       </div>
